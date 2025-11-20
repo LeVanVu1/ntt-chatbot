@@ -1,0 +1,1516 @@
+:root {
+    --bg-grok-dark: #151515;
+    --bg-input: #1e1e1e;
+    --bg-suggestion: #1e1e1e;
+    --bg-input-hover: #282828;
+    --bg-message-user: #202020;
+    --bg-message-bot: #1e1e1e;
+    --bg-sidebar: #121212;
+    --text-main: #ffffff;
+    --text-secondary: #aaaaaa;
+    --text-dim: #777777;
+    --accent-blue: #3291ff;
+    --accent-blue-hover: #1f75d1;
+    --font-size: 16px;
+    --border-color: #333333;
+    --sidebar-width: 320px;
+    --header-height: 60px;
+    --danger-red: #ff4d4f;
+    --warning-yellow: #faad14;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-grok-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: var(--font-size);
+    margin: 0;
+    padding: 0;
+}
+
+/* Utility classes for Tailwind replacement */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.space-x-2 > * + * { margin-left: 0.5rem; }
+.space-x-4 > * + * { margin-left: 1rem; }
+.space-y-1 > * + * { margin-top: 0.25rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+.w-full { width: 100%; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
+.h-full { height: 100%; }
+.max-w-md { max-width: 28rem; }
+.max-w-screen-lg { max-width: 1024px; }
+.max-w-screen-md { max-width: 768px; }
+
+.mr-2 { margin-right: 0.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-20 { padding-bottom: 5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-white { color: #ffffff; }
+.text-center { text-align: center; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-hidden { overflow: hidden; }
+.fixed { position: fixed; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.top-0 { top: 0; }
+.left-0 { left: 0; }
+.right-0 { right: 0; }
+.z-50 { z-index: 50; }
+.z-100 { z-index: 100; }
+.hidden { display: none; }
+.flex-grow { flex-grow: 1; }
+.flex-1 { flex: 1 1 0%; }
+.flex-shrink-0 { flex-shrink: 0; }
+.min-h-screen { min-height: 100vh; }
+.border-b { border-bottom-width: 1px; }
+.border-t { border-top-width: 1px; }
+.border-gray-800 { border-color: #1f2937; }
+.bg-gray-700 { background-color: #374151; }
+.bg-gray-800 { background-color: #1f2937; }
+.bg-gray-900 { background-color: #111827; }
+.bg-transparent { background-color: transparent; }
+.bg-blue-600 { background-color: #2563eb; }
+.text-gray-300 { color: #d1d5db; }
+.text-gray-400 { color: #9ca3af; }
+.text-gray-500 { color: #6b7280; }
+.hover\:bg-gray-700:hover { background-color: #374151; }
+.hover\:bg-gray-800:hover { background-color: #1f2937; }
+.hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+.hover\:text-white:hover { color: #ffffff; }
+.focus\:outline-none:focus { outline: none; }
+.focus\:ring-1:focus { box-shadow: 0 0 0 1px; }
+.focus\:ring-blue-500:focus { box-shadow: 0 0 0 1px #3b82f6; }
+.transition-colors { transition-property: background-color, border-color, color; transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-duration: 150ms; }
+.duration-300 { transition-duration: 300ms; }
+.resize-none { resize: none; }
+.border { border-width: 1px; }
+.bg-black { background-color: #000000; }
+.bg-opacity-70 { background-color: rgba(0, 0, 0, 0.7); }
+.transform { transform: translateX(0); }
+.-translate-y-1\/2 { transform: translateY(-50%); }
+.top-1\/2 { top: 50%; }
+
+
+
+/* Chat input container styling với hiệu ứng mượt */
+#chatInputContainer {
+    position: relative;
+    transition: transform 0.3s ease, width 0.3s ease, left 0.3s ease;
+    /* Hiệu ứng mượt */
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    z-index: 40;
+}
+
+#chatInputContainer.fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    /* Full width by default */
+    max-width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-grok-dark);
+
+    transition: transform 0.3s ease, width 0.3s ease, left 0.3s ease;
+    /* Hiệu ứng mượt */
+    transform: translateY(0);
+    /* Cho hiệu ứng */
+}
+
+/* Điều chỉnh ô input khi sidebar mở với hiệu ứng mượt */
+body.sidebar-open #chatInputContainer.fixed-bottom {
+    width: calc(100% - var(--sidebar-width));
+    left: var(--sidebar-width);
+    right: 0;
+    transition: width 0.3s ease, left 0.3s ease;
+    /* Hiệu ứng mượt khi sidebar mở/đóng */
+}
+
+/* Improved input styling */
+.grok-input-container {
+    background-color: #2a2a2a;
+    border-radius: 24px;
+    padding: 4px 8px 4px 16px;
+    border: 1px solid #3a3a3a;
+    position: relative;
+    z-index: 40;
+    transition: border-color 0.2s ease;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.grok-input-container:hover {
+    border-color: #4a4a4a;
+}
+
+.grok-input-container:focus-within {
+    border-color: var(--accent-blue);
+}
+
+/* Fix for sidebar toggling - avoid overlapping issues */
+body.sidebar-open .grok-input-container {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.bg-sidebar {
+    background-color: var(--bg-sidebar);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* ======== HEADER STYLES ======== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background-color: var(--bg-grok-dark);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 50;
+}
+
+/* ======== MAIN CONTENT STYLES ======== */
+main {
+    padding-top: var(--header-height);
+    padding-bottom: 80px;
+    width: 100%;
+    transition: padding-left 0.3s ease;
+}
+
+body.sidebar-open main {
+    padding-left: var(--sidebar-width);
+}
+
+/* ======== SIDEBAR STYLES ======== */
+#chatSidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 50;
+}
+
+/* Collapsed sidebar - only show icons (64px) */
+#chatSidebar.collapsed {
+    width: 64px;
+}
+
+/* Hide expanded content when collapsed */
+#chatSidebar.collapsed .sidebar-expanded-content {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    overflow: hidden;
+}
+
+/* Show collapsed icons only when sidebar is collapsed */
+#chatSidebar .sidebar-collapsed-icons {
+    display: flex;
+}
+
+#chatSidebar.collapsed .sidebar-header {
+    display: none;
+}
+
+#chatSidebar:not(.collapsed) .sidebar-collapsed-icons {
+    display: none;
+}
+
+/* Show expanded content when open */
+.sidebar-expanded-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+}
+
+/* Icon buttons styling */
+.sidebar-icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sidebar header logo styling */
+.sidebar-header {
+    min-height: 60px;
+}
+
+/* Adjust main content based on sidebar state */
+body {
+    margin-left: 260px;
+    transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.sidebar-collapsed {
+    margin-left: 64px;
+}
+
+/* Adjust header based on sidebar state */
+#mainHeader {
+    left: 260px;
+    right: 0;
+    transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.sidebar-collapsed #mainHeader {
+    left: 64px;
+}
+
+/* New Chat Button */
+#newChatButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Search input styling */
+#searchChats {
+    background-color: #1f1f1f;
+}
+
+#searchChats::placeholder {
+    color: #666;
+}
+
+/* Chat history items */
+.chat-history-item {
+    padding: 10px 12px;
+    margin: 4px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    color: var(--text-secondary);
+    font-size: 14px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-history-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+
+.chat-history-item.active {
+    background-color: rgba(50, 145, 255, 0.15);
+    color: var(--accent-blue);
+}
+
+.chat-history-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+.chat-history-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.chat-history-time {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.chat-delete-btn {
+    opacity: 0;
+    background: transparent;
+    border: none;
+    color: var(--danger-red);
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: opacity 0.2s, background-color 0.2s;
+    margin-left: 8px;
+}
+
+.chat-history-item:hover .chat-delete-btn {
+    opacity: 1;
+}
+
+.chat-delete-btn:hover {
+    background-color: rgba(255, 77, 79, 0.1);
+}
+
+
+/* ======== CHAT MESSAGES STYLES ======== */
+#chatMessages {
+    width: 100%;
+    padding-bottom: 140px;
+    scroll-behavior: smooth;
+    padding: 7rem 7rem;
+}
+
+.message-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 0;
+    margin: 0.5rem 0;
+    width: 100%;
+}
+
+.bot-message {
+    align-items: flex-start;
+}
+
+.bot-message .message-content {
+
+    border-radius: 0.5rem;
+    max-width: 85%;
+    padding: 0.75rem 1rem;
+    align-self: flex-start;
+}
+
+.user-message {
+    align-items: flex-end;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.user-message .message-content {
+    border-radius: 26px;
+    border-bottom-right-radius: 8px;
+    background-color: #2d2d30; /* Màu xám đậm cho tin nhắn người dùng */
+    color: #e0e0e0; /* Màu chữ sáng */
+    padding: 10px 14px; /* Padding thích hợp */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Thêm đổ bóng nhẹ */
+    max-width: 85%;
+    align-self: flex-end;
+    text-align: left;
+  }
+
+/* ======== INPUT AREA STYLES ======== */
+
+#userInput {
+    background-color: transparent;
+    color: var(--text-main);
+    border: none;
+    min-height: 48px;
+    max-height: 150px;
+    resize: none;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#userInput::placeholder {
+    color: #666;
+}
+
+#userInput:focus {
+    outline: none;
+}
+
+#sendButton {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+#sendButton:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+}
+
+#sendButton i {
+    font-size: 18px;
+}
+
+/* ======== SETTINGS MODAL ======== */
+#settingsModal {
+    z-index: 100;
+}
+
+/* ======== DEBUG INFO ======== */
+#chatSidebar .bg-gray-900 {
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+    background-color: #1a1a1a;
+}
+
+.log-entry {
+    padding: 6px 4px;
+    border-bottom: 1px solid #2d2d2d;
+    word-wrap: break-word;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry.info {
+    color: #8abfff;
+}
+
+.log-entry.error {
+    color: #ff8a8a;
+}
+
+.log-entry.warning {
+    color: #ffcf8a;
+}
+
+.log-entry.success {
+    color: #8affb0;
+}
+
+/* ======== WELCOME TEXT ======== */
+#welcomeText {
+    margin-top: 0;
+    text-align: center;
+    padding: 2rem;
+}
+
+#welcomeText h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 25%, #ec4899 50%, #ef4444 75%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(20deg); }
+}
+
+/* Greeting message với typing effect */
+#greetingMessage {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.typing-text {
+    display: inline-block;
+    border-right: 2px solid var(--accent-blue);
+    padding-right: 4px;
+    animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: var(--accent-blue); }
+}
+
+/* ======== MARKDOWN CONTENT ======== */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.markdown-content h1 {
+    font-size: 1.5rem;
+}
+
+.markdown-content h2 {
+    font-size: 1.25rem;
+}
+
+.markdown-content h3 {
+    font-size: 1.125rem;
+}
+
+.markdown-content p {
+    margin-bottom: 1rem;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.markdown-content a {
+    color: var(--accent-blue);
+    text-decoration: underline;
+}
+
+.markdown-content code {
+    font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    background-color: #1a1a1a;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+}
+
+.markdown-content pre {
+    position: relative;
+    background-color: #1a1a1a;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border: 1px solid #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  .markdown-content pre code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    display: block;
+    line-height: 1.5;
+  }
+  
+  .copy-code-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 4px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+    color: #9bc3ff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    opacity: 0;
+  }
+  
+  .markdown-content pre:hover .copy-code-button {
+    opacity: 1;
+  }
+  
+  .copy-code-button:hover {
+    background-color: rgba(59, 130, 246, 0.4);
+    color: #ffffff;
+  }
+  
+  .copy-code-button.copied {
+    background-color: rgba(52, 211, 153, 0.2);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #2dd4bf;
+  }
+  
+  .copy-code-button i {
+    font-size: 0.85rem;
+  }
+/* ======== TOGGLE SWITCH ======== */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: 0.4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+}
+
+input:checked+.slider {
+    background-color: var(--accent-blue);
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 1px var(--accent-blue);
+}
+
+input:checked+.slider:before {
+    transform: translateX(24px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* ======== TYPING INDICATOR ======== */
+.typing-indicator {
+    display: inline-flex;
+    align-items: center;
+}
+
+.typing-indicator span {
+    height: 6px;
+    width: 6px;
+    margin: 0 2px;
+    background-color: var(--text-secondary);
+    display: block;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.typing-indicator span:nth-of-type(1) {
+    animation: bounce 1s infinite 0.1s;
+}
+
+.typing-indicator span:nth-of-type(2) {
+    animation: bounce 1s infinite 0.2s;
+}
+
+.typing-indicator span:nth-of-type(3) {
+    animation: bounce 1s infinite 0.3s;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* ======== DEBUG LOGS STYLING ======== */
+#debugLogs {
+    display: block !important;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    height: 300px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+/* ======== RESPONSIVE STYLES ======== */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 280px;
+        --header-height: 56px;
+    }
+
+    .message-container {
+        padding: 0.5rem 0;
+    }
+
+    #chatMessages {
+        padding: 0 0.25rem;
+    }
+
+    .message-content {
+        font-size: 0.95rem;
+    }
+
+    /* Responsive sidebar */
+    #sidebar {
+        left: -85vw;
+        width: 85vw;
+    }
+
+    #sidebar.open {
+        transform: translateX(85vw);
+    }
+
+    body.sidebar-open main,
+    body.sidebar-open .grok-input-container {
+        padding-left: 85vw;
+        width: calc(100% - 85vw);
+        margin-left: 85vw;
+    }
+
+    body.sidebar-open #toggleSidebar {
+        transform: translate3d(85vw, -50%, 0);
+    }
+
+    #chatInputContainer.fixed-bottom {
+        padding: 0.5rem;
+    }
+
+    body.sidebar-open #chatInputContainer.fixed-bottom {
+        width: 100%;
+        left: 0;
+        padding-left: 0.5rem;
+        margin-left: 0;
+    }
+
+    body.sidebar-open .grok-input-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* When sidebar is open on mobile, temporarily hide the input for better UX */
+    body.sidebar-open.mobile-view #chatInputContainer {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+    #greetingMessage {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        padding: 0 8%;
+        box-sizing: border-box;
+        color: var(--text-secondary);
+      }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --sidebar-width: 260px;
+        --header-height: 52px;
+        --font-size: 14px;
+    }
+
+    #settingsModal .bg-gray-900 {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    /* Even smoother animations on mobile */
+    #sidebar {
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Improve tapping experience on mobile */
+    #toggleSidebar,
+    #closeSidebar,
+    #sendButton {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    #chatInputContainer,
+    #chatInputContainer.fixed-bottom,
+    .grok-input-container {
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #greetingMessage {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        padding: 0 8%;
+        box-sizing: border-box;
+        color: var(--text-secondary);
+      }
+}
+
+/* Hiệu ứng cho ô input chat khi hiển thị */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Hiệu ứng cho ô chat khi ẩn đi */
+@keyframes slideOutDown {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng trượt mượt cho tin nhắn mới */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-container {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Classes cho hiệu ứng trượt */
+#chatInputContainer.sliding-up {
+    animation: slideInUp 0.4s ease-out forwards;
+}
+
+#chatInputContainer.sliding {
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hiệu ứng fade cho welcome text và chat messages */
+#welcomeText.fading-out {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#chatMessages.fading-in {
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* Hiệu ứng cho tin nhắn mới */
+.message-container.new-message {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+
+/* CSS cho hiệu ứng đánh chữ từ bên trái */
+
+  /* Phần tử hiển thị văn bản */
+  .typing-text {
+    display: inline-block;
+    text-align: left;
+    white-space: nowrap;
+  }
+  
+  /* Đảm bảo container cho welcomeText */
+  #welcomeText {
+    margin-top: 0%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  
+  /* Tiêu đề chào mừng */
+  #welcomeText h2 {
+   
+    text-align: center;
+  }
+  
+/* Base style for large screens (already exists) */
+#greetingMessage {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 0 33%;
+  box-sizing: border-box;
+  color: var(--text-secondary);
+}
+#logo{
+    max-width: 168%
+}
+#by_id{
+    margin-left: 4px;
+  }
+/* Add responsive styling for laptop screens */
+@media (max-width: 1440px) {
+  #greetingMessage {
+    padding: 0 20%;
+  }
+  #logo{
+    max-width: 275%
+  }
+  #by_id{
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 1200px) {
+  #greetingMessage {
+    padding: 0 8%;
+  }
+    #logo{
+        max-width: 148%
+    }
+    #by_id{
+      display: none;
+      }
+}
+
+/* The existing mobile styles will remain in place */
+
+  /* Ẩn văn bản ban đầu */
+  #greetingMessage:not(.typing-started) {
+    visibility: hidden;
+  }
+
+  /* CSS cho phần câu hỏi đề xuất ở màn hình chính */
+  #suggestedQuestionsContainer {
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    animation: fadeIn 0.5s ease-out;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  
+  #suggestedQuestionsContainer.in-chat {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 10px auto;
+    background-color: var(--bg-grok-dark);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    z-index: 30;
+    opacity: 0;
+    transform: translateY(20px);
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  
+  #suggestedQuestionsContainer.in-chat.visible {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+  
+  .suggested-questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  
+  @media (max-width: 640px) {
+    .suggested-questions-grid {
+      grid-template-columns: 1fr;
+    }
+
+  }
+  
+  .question-chip {
+    background-color: #2a2a2a;
+    color: #b4b4b4;
+    padding: 16px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid #3a3a3a;
+    text-align: center;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .question-chip:hover {
+    background-color: #333;
+    border-color: #444;
+    transform: translateY(-2px);
+    color: var(--text-main);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Hiệu ứng trượt lên/xuống */
+  @keyframes slideUpIn {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideDownOut {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+  }
+  
+  #suggestedQuestionsContainer.slide-up {
+    animation: slideUpIn 0.3s ease forwards;
+  }
+  
+  #suggestedQuestionsContainer.slide-down {
+    animation: slideDownOut 0.3s ease forwards;
+  }
+  
+  /* Điều chỉnh nút gợi ý */
+  #suggestButton {
+    color: var(--text-secondary);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  
+  #suggestButton:hover {
+    color: var(--text-main);
+    transform: translateY(-1px);
+  }
+  
+  #suggestButton.active {
+    color: var(--accent-blue);
+  }
+
+/* CSS cho dropdown đề xuất dạng lưới */
+.suggestion-dropdown {
+    position: fixed;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: max-content; /* Tăng chiều rộng để vừa 2 cột */
+    max-width: 90vw;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    bottom: 80px;
+    /* Căn giữa so với phần chat */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+  }
+  
+  .suggestion-dropdown.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0); /* Cập nhật transform khi hiển thị */
+  }
+  
+  .dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 500;
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+  
+  .dropdown-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+  }
+  
+  .dropdown-close:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+  }
+  
+  /* Thay đổi danh sách thành lưới 2 cột 3 dòng */
+  .suggestion-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    gap: 1px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+  }
+  
+  .suggestion-item {
+    padding: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    margin: 4px;
+    text-align: center;
+    height: 60px; /* Cố định chiều cao */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+    white-space: normal; /* Cho phép xuống dòng */
+    line-height: 1.2;
+  }
+  
+  .suggestion-item:hover {
+    background-color: var(--bg-input-hover);
+    color: var(--text-main);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  .suggestion-item:active {
+    transform: translateY(0);
+  }
+  
+  /* Responsive styles */
+  @media (max-width: 480px) {
+    .suggestion-dropdown {
+      width: 300px;
+      max-height: 320px;
+      bottom: 70px;
+    }
+    
+    .suggestion-item {
+      padding: 8px;
+      font-size: 0.85rem;
+      height: 54px;
+    }
+    
+    .suggestion-list {
+      gap: 0;
+      padding: 6px;
+    }
+  }
+  
+  /* Điều chỉnh khi sidebar mở - căn giữa theo phần hiển thị */
+  body.sidebar-open .suggestion-dropdown {
+    left: calc(50% + var(--sidebar-width)/2);
+  }
+  
+  @media (max-width: 768px) {
+    body.sidebar-open .suggestion-dropdown {
+      left: 50%; /* Trên mobile, vẫn căn giữa khi sidebar mở */
+    }
+  }
+
+  /* Định dạng bảng có kẻ khung */
+.markdown-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  
+  .markdown-content th {
+    background-color: rgba(66, 66, 77, 0.8);
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 16px;
+    border: 1px solid #444;
+  }
+  
+  .markdown-content td {
+    padding: 10px 16px;
+    border: 1px solid #444;
+    background-color: rgba(40, 40, 48, 0.6);
+  }
+  
+  .markdown-content tr:nth-child(even) td {
+    background-color: rgba(50, 50, 60, 0.6);
+  }
+  
+  .markdown-content tr:hover td {
+    background-color: rgba(70, 70, 85, 0.7);
+  }
+  
+  /* Bo tròn các góc bảng */
+  .markdown-content table tr:first-child th:first-child {
+    border-top-left-radius: 6px;
+  }
+  
+  .markdown-content table tr:first-child th:last-child {
+    border-top-right-radius: 6px;
+  }
+  
+  .markdown-content table tr:last-child td:first-child {
+    border-bottom-left-radius: 6px;
+  }
+  
+  .markdown-content table tr:last-child td:last-child {
+    border-bottom-right-radius: 6px;
+  }
+
+/* ===== AI AGENT SYSTEM STYLES ===== */
+
+/* AI Agent Info Badges */
+.agent-info-badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.agent-info-badge span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Intent badges */
+.intent-badge {
+  background: linear-gradient(135deg, rgba(50, 145, 255, 0.2), rgba(50, 145, 255, 0.1));
+  color: #7dd3fc;
+  border-color: rgba(50, 145, 255, 0.3);
+}
+
+.intent-badge.housing_search {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.intent-badge.university_info {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1));
+  color: #c4b5fd;
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+/* Confidence badge */
+.confidence-badge {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(251, 191, 36, 0.1));
+  color: #fde047;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+/* Processing badge */
+.processing-badge {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  }
+}
+
+/* Clarification badges */
+.clarification-badge-container {
+  margin-top: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: linear-gradient(135deg, rgba(250, 173, 20, 0.1), rgba(250, 173, 20, 0.05));
+  border: 1px solid rgba(250, 173, 20, 0.2);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.clarification-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fbbf24;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.missing-info-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  margin: 2px 4px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(250, 173, 20, 0.25), rgba(250, 173, 20, 0.15));
+  color: #fbbf24;
+  border: 1px solid rgba(250, 173, 20, 0.3);
+  backdrop-filter: blur(8px);
+  animation: gentle-pulse 3s infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 3px rgba(250, 173, 20, 0.2);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 8px rgba(250, 173, 20, 0.4);
+  }
+}
+
+/* Agent Status Display */
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.status-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.status-value {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.status-value.online {
+  color: #86efac;
+}
+
+.status-value.offline {
+  color: #fca5a5;
+}
+
+/* AI Agent Section in Sidebar */
+#agentStatus {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(30, 30, 30, 0.7);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+#agentStatus h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Responsive design cho AI badges */
+@media (max-width: 768px) {
+  .agent-info-badge {
+    gap: 4px;
+  }
+  
+  .agent-info-badge span {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
